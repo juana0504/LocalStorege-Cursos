@@ -7,6 +7,25 @@ const inputCupo = document.getElementById("cupo");
 const mensaje = document.getElementById("mensaje-curso");
 const btneliminar = document.getElementById("borrar");
 
+
+
+document.addEventListener('DOMContentLoaded', ()=>{
+    const cursoCrear =localStorage.getItem("curso");
+
+    if (cursoCrear) {
+
+        //JSON.parce sirve para pasar string a objeto y poderlo manipular
+        const objetoCurso = JSON.parse(cursoCrear);
+
+        mensaje.innerHTML="Curso: " + objetoCurso.nombre  + '<br>' +
+        "Profesor: " + objetoCurso.profesor +  '<br>' + 
+        "Precio: " + objetoCurso.precio + '<br>' + 
+        "Ciudad: " + objetoCurso.ciudad + '<br>' + 
+        "Cupo: " + objetoCurso.cupo;
+    }
+
+});
+
 form.addEventListener("submit", (e)=>{
     e.preventDefault();
 
@@ -31,24 +50,28 @@ form.addEventListener("submit", (e)=>{
         cupo:cupo
     }
 
+    
+
     localStorage.setItem("curso",JSON.stringify(nuevoCurso));
 
     form.reset();
 
-});
-
-document.addEventListener('DOMContentLoaded', ()=>{
     const cursoCrear =localStorage.getItem("curso");
 
-    if (cursoCrear) {
+    const objetoCurso = JSON.parse(cursoCrear);
 
-        //JSON.parce sirve para pasar string a objeto y poderlo manipular
-        const objetoCurso = JSON.parse(cursoCrear);
+    mensaje.innerHTML="Curso: " + objetoCurso.nombre  + '<br>' +
+    "Profesor: " + objetoCurso.profesor +  '<br>' + 
+    "Precio: " + objetoCurso.precio + '<br>' + 
+    "Ciudad: " + objetoCurso.ciudad + '<br>' + 
+    "Cupo: " + objetoCurso.cupo;
 
-        mensaje.innerHTML="Curso: " + objetoCurso.nombre  + '<br>' +
-        "Profesor: " + objetoCurso.profesor +  '<br>' + 
-        "Precio: " + objetoCurso.precio + '<br>' + 
-        "Ciudad: " + objetoCurso.ciudad + '<br>' + 
-        "Cupo: " + objetoCurso.cupo;
-    }
+
+});
+
+
+
+btneliminar.addEventListener("click", ()=>{
+    localStorage.removeItem("curso");
+    mensaje.textContent="No hay cursos guardados";
 });

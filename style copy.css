@@ -1,0 +1,94 @@
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #251717, #550c80);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      margin-bottom: 25px;
+    }
+
+    table {
+      background: rgba(53, 0, 46, 0.9);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 380px;
+    } 
+
+    td {
+      padding: 12px;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s;
+      background: #f0f0f0;
+    }
+
+    td:focus {
+      border-color: #c10ae6;
+      background: #fff;
+      outline: none;
+      box-shadow: 0 0 8px rgba(255,117,140,0.4);
+    }
+
+    button {
+      padding: 12px;
+      background: #ce05e9;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      background: #43045c;
+      transform: scale(1.05);
+    }
+
+    #mensaje-curso {
+      margin-top: 20px;
+      color: #ffffff;
+      font-weight: bold;
+      
+    }
+
+
+    #borrar {
+      margin-top: 10px;
+      background: #ce05e9;
+    }
+
+    #borrar:hover {
+      background: #43045c;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 18px;
+      text-decoration: none;
+      color: #fff;
+      background: #ce05e9;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      background: #43045c;
+    }
